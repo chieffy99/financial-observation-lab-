@@ -12,3 +12,7 @@
 Run: `node --test` then `node agent.mjs`. No real orders. No API key required for the initial Stooq daily CSV adapter; if unavailable, fail closed and retain ledger.
 
 Research output only; no investment recommendation. Published forecasts and paper trading records are experimental.
+
+## Rights and licensing
+
+Proprietary — All Rights Reserved. Public inspection only; no open-source license is granted for original project materials. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.txt). GitHub platform terms and applicable law remain applicable. Third-party materials retain their own licenses.
