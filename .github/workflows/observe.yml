@@ -5,6 +5,8 @@ on:
     - cron: '17 * * * *'
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: financial-observation-ledger
   cancel-in-progress: false
@@ -27,3 +29,20 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Record financial observation"
           git push
+      - name: Upload dashboard for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  publish:
+    needs: observe
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
