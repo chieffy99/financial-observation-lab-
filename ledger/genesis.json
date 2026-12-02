@@ -1,11 +1,12 @@
 {
-  "cash": 10000000,
+  "cash": 100000,
   "qty": 0,
-  "peak": 10000000,
-  "equity": 10000000,
+  "peak": 100000,
+  "equity": 100000,
   "status": "ACTIVE",
   "forecast": null,
-  "initialCapital": 10000000,
+  "initialCapital": 100000,
   "currency": "USD cents",
-  "mode": "paper-only"
+  "mode": "paper-only",
+  "quantityUnit": "1/10000 share"
 }

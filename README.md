@@ -2,8 +2,9 @@
 
 ระบบทดลองพยากรณ์ตลาดทุนและ paper trading ต่อเนื่อง ไม่ใช้เงินจริง
 
-- ทุนตั้งต้นครั้งเดียว 100,000 USD ตามค่าที่เสนอในแชท; ไม่เติมเงิน ไม่ reset ไม่ใช้ leverage
+- ทุนตั้งต้นครั้งเดียว 1,000 USD ตามที่ผู้ใช้กำหนดก่อนเริ่มทดลอง; ไม่เติมเงิน ไม่ reset ไม่ใช้ leverage
 - เก็บคำพยากรณ์ก่อนผลจริงและตรวจย้อนหลัง; แยกข้อมูลวัดกับผลพยากรณ์
+- จำนวนหุ้นเก็บเป็นจำนวนเต็มหน่วย 1/10,000 หุ้น (fractional paper trading); ราคาและเงินเป็น USD cents; จำกัดงบซื้อ 20% ของเงินสดต่อสัญญาณ
 - รุ่นเริ่มต้น: daily price observations, directional delta hypothesis, cash/position ledger. กลไกอื่นจะเพิ่มเมื่อมีการทดสอบจริง ไม่ถือว่าผ่านแล้ว
 - GitHub Actions: hourly checks, only new complete daily observations create an event. Not a real-time price feed.
 - GitHub Pages: publish from main /docs (requires Pages setup).

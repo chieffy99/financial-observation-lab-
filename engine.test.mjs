@@ -1,6 +1,7 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {R,observe,xj,pair,shared,trade,step} from './engine.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {R,Q,value,observe,xj,pair,shared,trade,step} from './engine.mjs';
 const g={cash:R,qty:0,peak:R,equity:R,status:'ACTIVE',forecast:null};
 test('slot relation',()=>{const o=observe({close:100},{close:100},{close:105});assert.equal(o.dup,true);assert.equal(o.dif,false);assert.equal(o.up+o.down,o.wh)});
 test('X/J and closed pair',()=>{assert.equal(xj(10,900,20,700,100,1000).rate,2);assert.equal(pair(10,10).collapse,true);assert.equal(shared([{pos:1,stream:'A',change:true},{pos:1,stream:'A',change:true},{pos:1,stream:'B',change:true}])[0].degree,2)});
-test('capital conserved including fees',()=>{const b=trade(g,'UP',50000);assert.ok(b.cash>=0);assert.equal(b.cash+b.qty*50000,R-b.order.fee);const s=trade(b,'DOWN',51000);assert.equal(s.qty,0);assert.equal(s.cash,b.cash+b.qty*51000-s.order.fee)});
+test('capital conserved including fees',()=>{const b=trade(g,'UP',50000);assert.ok(b.cash>=0);assert.equal(b.cash+value(b.qty,50000),R-b.order.fee);const s=trade(b,'DOWN',51000);assert.equal(s.qty,0);assert.equal(s.cash,b.cash+value(b.qty,51000)-s.order.fee)});
 test('no lookahead, no reset, no duplicate',()=>{const bars=[{date:'2026-11-24',close:10000},{date:'2026-11-25',close:10100},{date:'2026-11-27',close:10200},{date:'2026-11-30',close:10300}];const a=step(g,bars,new Date('2026-11-30T14:00:00Z'));assert.equal(a.lastDate,'2026-11-27');assert.equal(a.cash,R);assert.equal(step(a,bars,new Date('2026-11-30T15:00:00Z')),null);assert.equal(step({...a,status:'TERMINATED'},bars,new Date('2026-12-01T15:00:00Z')),null)});
+test('small capital supports fractional positions',()=>{const b=trade(g,'UP',60000);assert.ok(b.qty>0&&b.qty<Q);assert.ok(R-b.cash<=R/5);assert.equal(R,100000)});

@@ -1,4 +1,5 @@
-export const R=10000000, feeBps=10;
+export const R=100000, feeBps=10, Q=10000;
+export const value=(qty,price)=>Math.round(qty*price/Q);
 export function observe(a,b,c){
  const prev=a.close,crr=b.close,next=c.close;
  const change=crr!==next,dif=change&&crr!==prev,dup=change&&crr===prev;
@@ -18,9 +19,9 @@ export function trade(s,direction,price){
  let {cash,qty}=s,order=null;
  const fee=n=>Math.ceil(n*feeBps/10000);
  if(direction==='UP'){
- const q=Math.floor(Math.floor(cash/5)/(price*(1+feeBps/10000)));
- if(q>0&&q*price+fee(q*price)<=cash){cash-=q*price+fee(q*price);qty+=q;order={side:'BUY',qty:q,price,fee:fee(q*price)}}
- }else if(direction==='DOWN'&&qty>0){cash+=qty*price-fee(qty*price);order={side:'SELL',qty,price,fee:fee(qty*price)};qty=0}
+ const q=Math.floor(Math.floor(cash/5)*Q/(price*(1+feeBps/10000)));
+ if(q>0&&value(q,price)+fee(value(q,price))<=Math.floor(cash/5)){const cost=value(q,price);cash-=cost+fee(cost);qty+=q;order={side:'BUY',qty:q,price,fee:fee(cost),quantityUnit:Q}}
+ }else if(direction==='DOWN'&&qty>0){const proceeds=value(qty,price);cash+=proceeds-fee(proceeds);order={side:'SELL',qty,price,fee:fee(proceeds),quantityUnit:Q};qty=0}
  return {...s,cash,qty,order};
 }
 export const nyDate=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
@@ -40,7 +41,7 @@ export function step(s,bars,now){
  if(fill.date===c.date){const t=trade(s,f.direction,fill.close);s=t;order=t.order?{...t.order,date:fill.date,forecastId:f.id}:null}
  }
  }
- const equity=s.cash+s.qty*c.close,peak=Math.max(s.peak,equity),status=equity<=0?'TERMINATED':'ACTIVE';
+ const equity=s.cash+value(s.qty,c.close),peak=Math.max(s.peak,equity),status=equity<=0?'TERMINATED':'ACTIVE';
  const observation=observe(a,b,c);
  const forecast=status==='TERMINATED'?null:s.forecast&&!evaluation?s.forecast:{id:'SPY-'+day+'-'+c.date,issuedAt:now.toISOString(),issuedNY:day,reference:c.close,direction:predict(observation),horizon:'first completed US session strictly after issue date',model:'directional-delta-v0'};
  return {cash:s.cash,qty:s.qty,equity,peak,drawdown:peak?1-equity/peak:0,status,lastDate:c.date,asOf:now.toISOString(),source:'https://stooq.com/q/d/l/?s=spy.us&i=d',symbol:'SPY',close:c.close,observation,forecast,evaluation,order};
