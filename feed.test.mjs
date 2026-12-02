@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseStooq,parseYahoo,load,yahoo} from './feed.mjs';
+const csv='Date,Open,High,Low,Close,Volume\n2026-11-24,100,102,99,100,1000\n2026-11-25,100,102,99,101,1000\n2026-11-27,101,103,99,102,1000';
+const json={chart:{result:[{meta:{symbol:'SPY',currency:'USD'},timestamp:['2026-11-24','2026-11-25','2026-11-27'].map(x=>Date.parse(x+'T14:30:00Z')/1000),indicators:{quote:[{close:[100,101,102]}]}}],error:null}};
+test('parse equal price/date rows from fixtures',()=>assert.deepEqual(parseStooq(csv),parseYahoo(json)));
+test('initial fallback works, no fabricated prices',async()=>{const get=async url=>{if(url.includes('stooq'))throw Error('timeout');return {ok:true,json:async()=>json}};const r=await load({},new Date('2026-11-30T15:00Z'),get);assert.equal(r.source,yahoo);assert.equal(r.bars[2].close,10200)});
+test('source lock and revised history fail closed',async()=>{const get=async()=>({ok:true,json:async()=>json});await assert.rejects(load({source:yahoo,lastDate:'2026-11-27',close:99999},new Date('2026-11-30T15:00Z'),get),/revised/);let called=0;await assert.rejects(load({source:'https://stooq.com',lastDate:'2026-11-27',close:10200},new Date('2026-11-30T15:00Z'),async()=>{called++;throw Error('offline')}));assert.equal(called,1)});

@@ -25,6 +25,7 @@ jobs:
           node-version: '22'
       - run: node --test
       - run: node agent.mjs
+      - run: node learn-ledger.mjs
       - name: Persist ledger
         run: |
           git config user.name "financial-observation-bot"
