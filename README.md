@@ -20,3 +20,7 @@ Proprietary — All Rights Reserved. Public inspection only; no open-source lice
 ## Decision transparency
 
 Forecasts record pre-outcome decision evidence in `forecast.decision`. Dashboard articles show the rule, source observations, planned action, constraints and later evaluation separately. The V0 rule engine does not independently select securities as an LLM. Agent commentary is separate in `docs/research/`; it must not invent or overwrite ledger outcomes, and must label proposals as proposals. Prior ledger entries are not rewritten.
+
+## Independent investment research and learning
+
+UI is a presentation consumer, not a dependency of investment research. `node --test learning.test.mjs` tests the independent research reader; `node learn-ledger.mjs` reads committed forecasts/outcomes without changing ledger or UI. `learning.mjs` is a simple empirical count candidate conditioned on symbol/model/direction, predicts from completed prior outcomes only, compares with the original forecast on the same eligible observations, and abstains before five observations or when tied. The five-sample gate is a demonstration choice, not a validation criterion. No automatic promotion, no LLM weight training, no real orders. The live engine remains unchanged. Preserve source/version and evaluate new candidates on chronological unseen data before any use in trading.
