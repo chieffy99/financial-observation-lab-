@@ -16,3 +16,7 @@ Research output only; no investment recommendation. Published forecasts and pape
 ## Rights and licensing
 
 Proprietary — All Rights Reserved. Public inspection only; no open-source license is granted for original project materials. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.txt). GitHub platform terms and applicable law remain applicable. Third-party materials retain their own licenses.
+
+## Decision transparency
+
+Forecasts record pre-outcome decision evidence in `forecast.decision`. Dashboard articles show the rule, source observations, planned action, constraints and later evaluation separately. The V0 rule engine does not independently select securities as an LLM. Agent commentary is separate in `docs/research/`; it must not invent or overwrite ledger outcomes, and must label proposals as proposals. Prior ledger entries are not rewritten.

@@ -43,6 +43,6 @@ export function step(s,bars,now){
  }
  const equity=s.cash+value(s.qty,c.close),peak=Math.max(s.peak,equity),status=equity<=0?'TERMINATED':'ACTIVE';
  const observation=observe(a,b,c);
- const forecast=status==='TERMINATED'?null:s.forecast&&!evaluation?s.forecast:{id:'SPY-'+day+'-'+c.date,issuedAt:now.toISOString(),issuedNY:day,reference:c.close,direction:predict(observation),horizon:'first completed US session strictly after issue date',model:'directional-delta-v0'};
+ const forecast=status==='TERMINATED'?null:s.forecast&&!evaluation?s.forecast:{id:'SPY-'+day+'-'+c.date,issuedAt:now.toISOString(),issuedNY:day,reference:c.close,direction:predict(observation),horizon:'first completed US session strictly after issue date',model:'directional-delta-v0',decision:{rule:'directional-delta-v0',dates:[a.date,b.date,c.date],prices:[a.close,b.close,c.close],up:observation.up,down:observation.down,action:predict(observation)==='UP'?'BUY':predict(observation)==='DOWN'?'SELL_IF_HELD':'HOLD',budgetBps:2000,feeBps,hypothesis:'net movement continues',alternatives:['BUY','SELL_IF_HELD','HOLD'],limitation:'SPY only; direction from two completed price changes; no calibrated confidence'}};
  return {cash:s.cash,qty:s.qty,equity,peak,drawdown:peak?1-equity/peak:0,status,lastDate:c.date,asOf:now.toISOString(),source:'https://stooq.com/q/d/l/?s=spy.us&i=d',symbol:'SPY',close:c.close,observation,forecast,evaluation,order};
 }
