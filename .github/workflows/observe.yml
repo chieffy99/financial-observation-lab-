@@ -1,6 +1,10 @@
 name: Financial Observation
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/observe.yml'
   schedule:
     - cron: '17 * * * *'
 permissions:
@@ -19,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test engine.test.mjs
+      - run: node --test
       - run: node agent.mjs
       - name: Persist ledger
         run: |

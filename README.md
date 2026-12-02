@@ -24,3 +24,9 @@ Forecasts record pre-outcome decision evidence in `forecast.decision`. Dashboard
 ## Independent investment research and learning
 
 UI is a presentation consumer, not a dependency of investment research. `node --test learning.test.mjs` tests the independent research reader; `node learn-ledger.mjs` reads committed forecasts/outcomes without changing ledger or UI. `learning.mjs` is a simple empirical count candidate conditioned on symbol/model/direction, predicts from completed prior outcomes only, compares with the original forecast on the same eligible observations, and abstains before five observations or when tied. The five-sample gate is a demonstration choice, not a validation criterion. No automatic promotion, no LLM weight training, no real orders. The live engine remains unchanged. Preserve source/version and evaluate new candidates on chronological unseen data before any use in trading.
+
+## Independent workstreams
+
+1. Investment research: compare original methods and standard baselines; production ledger remains unchanged until tested integration.
+2. Small AI research: causal learning from completed outcomes; KatGPT-RS and Reflex references, original user methods first. `node run-benchmark.mjs` runs a separate daily historical benchmark and trains a 12-weight linear classifier, not a Transformer. Source data are pinned by Git blob hash. `docs/benchmark/results.json` contains research results and weights; the page is independent presentation (regenerate its static HTML when changing the result). No paper portfolio reset or real trading.
+3. UI & publication: presentation only; independent tables and charts consume result data. Builder design plus Reflex-inspired benchmark presentation; no external UI source copied.

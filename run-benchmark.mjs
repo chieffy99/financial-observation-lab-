@@ -1,0 +1,3 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import {parse,run} from './benchmark.mjs';
+const url='https://raw.githubusercontent.com/plotly/datasets/master/stockdata.csv';
+const res=await fetch(url,{signal:AbortSignal.timeout(30000)});if(!res.ok)throw Error('Source unavailable');const b=Buffer.from(await res.arrayBuffer());const sha=createHash('sha1').update('blob '+b.length+'\\0'.replace('\\0','\0')).update(b).digest('hex');if(sha!=='9d4655da97273228b9e1ab0005ca6a4665eaf1e4')throw Error('Source changed '+sha);const result=run(parse(b.toString('utf8')));fs.writeFileSync('docs/benchmark/results.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

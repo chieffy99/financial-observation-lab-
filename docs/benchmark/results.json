@@ -1,0 +1,513 @@
+{
+  "version": "daily-research-v1",
+  "start": "2011-01-01",
+  "sourceRows": 2306,
+  "first": "2007-01-03",
+  "last": "2016-03-01",
+  "source": "https://github.com/plotly/datasets/blob/master/stockdata.csv",
+  "sourceBlob": "9d4655da97273228b9e1ab0005ca6a4665eaf1e4",
+  "execution": "issue close i; enter proxy close i+1; outcome close i+2; 0.1% per position change; no dividends/cash yield/slippage modeled separately; source adjustments not independently verified; no terminal liquidation; abstain maps to cash in benchmark only",
+  "learning": "TinyLinear: 3-class linear softmax SGD, 12 weights; causal prequential update; no Transformer. Transition2 is an adapted count baseline, not verbatim private source.",
+  "results": [
+    {
+      "symbol": "MSFT",
+      "trained": 2290,
+      "parameters": 12,
+      "weightChange": 194.2292602758432,
+      "prequentialTrainLoss": 0.7846088751621496,
+      "holdoutLoss": 0.7626821511320911,
+      "weights": [
+        [
+          1.1191216584667343,
+          -0.055425559587920004,
+          0.00009233655409877223,
+          0.1875821981456825
+        ],
+        [
+          -2.215493928898705,
+          0.055123179978419146,
+          -0.06501750873490596,
+          0.001847689728005279
+        ],
+        [
+          1.0963722704319658,
+          0.000302379609500459,
+          0.06492517218080733,
+          -0.18942988787368759
+        ]
+      ],
+      "models": {
+        "Cash": {
+          "n": 1297,
+          "answered": 0,
+          "correct": 0,
+          "changes": 0,
+          "equity": 1000,
+          "peak": 1000,
+          "drawdown": 0,
+          "pos": 0
+        },
+        "BuyHold": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 642,
+          "changes": 1,
+          "equity": 2170.1420320045754,
+          "peak": 2317.3578911711857,
+          "drawdown": 0.18051172707889152,
+          "pos": 1
+        },
+        "Momentum2": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 639,
+          "changes": 430,
+          "equity": 757.4873688165914,
+          "peak": 1024.9618830376055,
+          "drawdown": 0.32758153600882434,
+          "pos": 0
+        },
+        "SMA12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 633,
+          "changes": 227,
+          "equity": 796.3431159957996,
+          "peak": 1151.7083726888989,
+          "drawdown": 0.42006670565494986,
+          "pos": 1
+        },
+        "CountIf12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 492,
+          "changes": 141,
+          "equity": 884.9593345443717,
+          "peak": 1021.2380890149702,
+          "drawdown": 0.3109078664287831,
+          "pos": 1
+        },
+        "Transition2": {
+          "n": 1297,
+          "answered": 1274,
+          "correct": 628,
+          "changes": 665,
+          "equity": 884.7756730934294,
+          "peak": 1093.1370876448507,
+          "drawdown": 0.30308997364956447,
+          "pos": 1
+        },
+        "TinyLinear": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 630,
+          "changes": 490,
+          "equity": 774.4643118206811,
+          "peak": 1030.5605196552424,
+          "drawdown": 0.3113828613401479,
+          "pos": 0
+        }
+      }
+    },
+    {
+      "symbol": "IBM",
+      "trained": 2290,
+      "parameters": 12,
+      "weightChange": 191.43537096772496,
+      "prequentialTrainLoss": 0.7546672093061981,
+      "holdoutLoss": 0.7259500092018718,
+      "weights": [
+        [
+          1.238882276134068,
+          0.09711312517400922,
+          -0.0700778391249812,
+          0.2550824803321857
+        ],
+        [
+          -2.4209562832466447,
+          0.005684754340942047,
+          -0.0032297677308378058,
+          -0.05733812538998698
+        ],
+        [
+          1.1820740071125733,
+          -0.10279787951495171,
+          0.0733076068558194,
+          -0.19774435494219908
+        ]
+      ],
+      "models": {
+        "Cash": {
+          "n": 1297,
+          "answered": 0,
+          "correct": 0,
+          "changes": 0,
+          "equity": 1000,
+          "peak": 1000,
+          "drawdown": 0,
+          "pos": 0
+        },
+        "BuyHold": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 648,
+          "changes": 1,
+          "equity": 1025.1861248495463,
+          "peak": 1517.895012310769,
+          "drawdown": 0.40763653578481573,
+          "pos": 1
+        },
+        "Momentum2": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 635,
+          "changes": 450,
+          "equity": 550.1230970768868,
+          "peak": 1071.0980003591685,
+          "drawdown": 0.5197596717437016,
+          "pos": 0
+        },
+        "SMA12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 634,
+          "changes": 207,
+          "equity": 693.3694202171265,
+          "peak": 1191.8679106812888,
+          "drawdown": 0.43271017572638415,
+          "pos": 1
+        },
+        "CountIf12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 474,
+          "changes": 161,
+          "equity": 736.689612055212,
+          "peak": 1290.3162260120666,
+          "drawdown": 0.4912061155004116,
+          "pos": 1
+        },
+        "Transition2": {
+          "n": 1297,
+          "answered": 1241,
+          "correct": 611,
+          "changes": 315,
+          "equity": 847.3158732514753,
+          "peak": 1325.902067719705,
+          "drawdown": 0.4174120693150495,
+          "pos": 1
+        },
+        "TinyLinear": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 650,
+          "changes": 455,
+          "equity": 782.443419477496,
+          "peak": 1329.5008925885259,
+          "drawdown": 0.48250080947142104,
+          "pos": 1
+        }
+      }
+    },
+    {
+      "symbol": "SBUX",
+      "trained": 2290,
+      "parameters": 12,
+      "weightChange": 191.3771872703621,
+      "prequentialTrainLoss": 0.7650505582929323,
+      "holdoutLoss": 0.729133455777313,
+      "weights": [
+        [
+          1.112142939431094,
+          0.010799238147148395,
+          0.14148906181775914,
+          0.054037633836851236
+        ],
+        [
+          -2.364641683551082,
+          0.013601959356862899,
+          -0.039341766811062745,
+          0.12164411205294219
+        ],
+        [
+          1.2524987441199866,
+          -0.024401197504010413,
+          -0.10214729500669617,
+          -0.17568174588979446
+        ]
+      ],
+      "models": {
+        "Cash": {
+          "n": 1297,
+          "answered": 0,
+          "correct": 0,
+          "changes": 0,
+          "equity": 1000,
+          "peak": 1000,
+          "drawdown": 0,
+          "pos": 0
+        },
+        "BuyHold": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 697,
+          "changes": 1,
+          "equity": 3884.1796830590033,
+          "peak": 4082.0645961907394,
+          "drawdown": 0.2979979810087042,
+          "pos": 1
+        },
+        "Momentum2": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 613,
+          "changes": 449,
+          "equity": 592.341066931728,
+          "peak": 1060.6869531427383,
+          "drawdown": 0.5246074475783742,
+          "pos": 1
+        },
+        "SMA12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 625,
+          "changes": 225,
+          "equity": 891.8863476404522,
+          "peak": 1032.805507649888,
+          "drawdown": 0.2918240776532506,
+          "pos": 1
+        },
+        "CountIf12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 524,
+          "changes": 151,
+          "equity": 1716.0805701963307,
+          "peak": 1978.2075508102823,
+          "drawdown": 0.17417418259267547,
+          "pos": 1
+        },
+        "Transition2": {
+          "n": 1297,
+          "answered": 1274,
+          "correct": 646,
+          "changes": 467,
+          "equity": 1368.7197745376786,
+          "peak": 1449.907816909508,
+          "drawdown": 0.2510562804456412,
+          "pos": 1
+        },
+        "TinyLinear": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 669,
+          "changes": 460,
+          "equity": 1598.5243864809077,
+          "peak": 1788.048302862068,
+          "drawdown": 0.23232732040020476,
+          "pos": 0
+        }
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "trained": 2290,
+      "parameters": 12,
+      "weightChange": 193.40828907797163,
+      "prequentialTrainLoss": 0.7531096767188165,
+      "holdoutLoss": 0.7245136879558555,
+      "weights": [
+        [
+          1.2824552040731647,
+          0.038625297451298064,
+          0.02525790279692204,
+          0.11946904646349531
+        ],
+        [
+          -2.452804420751293,
+          0.0000026607244357695426,
+          -0.054165060930029756,
+          -0.13983530125700566
+        ],
+        [
+          1.1703492166781253,
+          -0.03862795817573403,
+          0.028907158133107846,
+          0.020366254793509956
+        ]
+      ],
+      "models": {
+        "Cash": {
+          "n": 1297,
+          "answered": 0,
+          "correct": 0,
+          "changes": 0,
+          "equity": 1000,
+          "peak": 1000,
+          "drawdown": 0,
+          "pos": 0
+        },
+        "BuyHold": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 665,
+          "changes": 1,
+          "equity": 2303.34329193417,
+          "peak": 2993.9412251479603,
+          "drawdown": 0.43797165923886483,
+          "pos": 1
+        },
+        "Momentum2": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 662,
+          "changes": 409,
+          "equity": 921.0766296566669,
+          "peak": 1519.3366603261884,
+          "drawdown": 0.4757331066410816,
+          "pos": 1
+        },
+        "SMA12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 668,
+          "changes": 193,
+          "equity": 1287.4302292415252,
+          "peak": 1514.9921144544235,
+          "drawdown": 0.2772533888838993,
+          "pos": 1
+        },
+        "CountIf12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 510,
+          "changes": 161,
+          "equity": 1085.6222149155656,
+          "peak": 1391.4073324922417,
+          "drawdown": 0.2680619688472553,
+          "pos": 1
+        },
+        "Transition2": {
+          "n": 1297,
+          "answered": 1295,
+          "correct": 663,
+          "changes": 3,
+          "equity": 2247.0844916403166,
+          "peak": 2920.8146781556143,
+          "drawdown": 0.43797165923886483,
+          "pos": 1
+        },
+        "TinyLinear": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 626,
+          "changes": 402,
+          "equity": 816.7924808786908,
+          "peak": 1234.528973324861,
+          "drawdown": 0.37212893272103476,
+          "pos": 0
+        }
+      }
+    },
+    {
+      "symbol": "GSPC",
+      "trained": 2290,
+      "parameters": 12,
+      "weightChange": 191.5213746360909,
+      "prequentialTrainLoss": 0.7476883921478399,
+      "holdoutLoss": 0.7164544433558068,
+      "weights": [
+        [
+          1.3117280877482527,
+          0.1440295052761133,
+          0.13040328834522807,
+          0.23946141082791436
+        ],
+        [
+          -2.47157645707374,
+          -0.049175342542557766,
+          -0.04538693618734711,
+          -0.1616725002672975
+        ],
+        [
+          1.1598483693254922,
+          -0.09485416273355571,
+          -0.08501635215788098,
+          -0.07778891056061668
+        ]
+      ],
+      "models": {
+        "Cash": {
+          "n": 1297,
+          "answered": 0,
+          "correct": 0,
+          "changes": 0,
+          "equity": 1000,
+          "peak": 1000,
+          "drawdown": 0,
+          "pos": 0
+        },
+        "BuyHold": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 698,
+          "changes": 1,
+          "equity": 1553.9100959953093,
+          "peak": 1673.668894069637,
+          "drawdown": 0.19388242085950969,
+          "pos": 1
+        },
+        "Momentum2": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 675,
+          "changes": 431,
+          "equity": 895.5818635023495,
+          "peak": 1004.0021635467689,
+          "drawdown": 0.20135951680484676,
+          "pos": 1
+        },
+        "SMA12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 645,
+          "changes": 241,
+          "equity": 793.9067288860339,
+          "peak": 1038.3096496933697,
+          "drawdown": 0.2587951330024969,
+          "pos": 1
+        },
+        "CountIf12": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 522,
+          "changes": 136,
+          "equity": 1099.5376513235567,
+          "peak": 1265.0245844097387,
+          "drawdown": 0.1308171676073776,
+          "pos": 0
+        },
+        "Transition2": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 698,
+          "changes": 1,
+          "equity": 1553.9100959953093,
+          "peak": 1673.668894069637,
+          "drawdown": 0.19388242085950969,
+          "pos": 1
+        },
+        "TinyLinear": {
+          "n": 1297,
+          "answered": 1297,
+          "correct": 677,
+          "changes": 306,
+          "equity": 1031.590841494022,
+          "peak": 1165.9358651387327,
+          "drawdown": 0.19015737212087158,
+          "pos": 0
+        }
+      }
+    }
+  ]
+}
