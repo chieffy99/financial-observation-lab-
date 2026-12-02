@@ -1,0 +1,41 @@
+:root {
+            /* โทนสีมืด - ปรับให้อ่านง่ายขึ้น */
+            --bg-primary: #050a18;
+            --bg-secondary: #0c1325;
+            --bg-card: rgba(25, 30, 45, 0.85);
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-primary: #6b8afd;
+            --accent-secondary: #9c5fff;
+            --status-0: #56ab2f;
+            --status-1: #fdcb6e;
+            --border-light: rgba(107, 138, 253, 0.3);
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+.card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 15px rgba(107, 138, 253, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+.navbar {
+            background: rgba(10, 15, 30, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(107, 138, 253, 0.2);
+            padding: 15px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+*{box-sizing:border-box}body{margin:0;background:var(--bg-primary);color:var(--text-primary);font-family:Prompt,Sarabun,system-ui,sans-serif;line-height:1.55}main{max-width:1100px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card{margin:0 0 16px;box-shadow:none;min-width:0}small{color:var(--text-secondary)}strong{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}h1,h2{margin:.2em 0 .65em}h1{font-size:1.2rem}h2{font-size:1.1rem}a{color:var(--accent-primary)}table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--border-light)}.scroll{overflow:auto}svg{width:100%;height:auto}.muted{color:var(--text-secondary)}.logo{color:var(--accent-primary);font-weight:700}footer{font-size:.8rem;color:var(--text-secondary)}
