@@ -32,3 +32,7 @@ UI is a presentation consumer, not a dependency of investment research. `node --
 3. UI & publication: presentation only; independent tables and charts consume result data. Builder design plus Reflex-inspired benchmark presentation; no external UI source copied.
 
 Market feed reliability: initial observation can use Stooq or the Yahoo Finance chart endpoint (USD, quoted daily close); the first observation locks the provider. A source timeout, missing/revised prior close or stale feed fails closed. Yahoo endpoint availability is not guaranteed. Feed parsing and fail-closed behavior are tested with fixtures. The workflow reads matured committed ledger pairs for learning even when a new market observation fails; presentation reads the last committed ledger and benchmark result independently. Only the observation job writes the ledger. `holdoutLoss` in historical benchmark JSON is the legacy name for prequential evaluation loss, not a fixed holdout; its recorded values are unchanged.
+
+## Repository documentation language — owner direction 2026-12-10
+
+Use English as the primary language for repository documentation and future uploaded research records so that international readers and agents across systems can use them. Preserve code, equations, identifiers, measured values, references, and original evidence. Thai conversation and original quotations or archived sources remain separate from English documentation. This language policy changes neither code behavior nor repository access or publication rights.
