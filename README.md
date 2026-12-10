@@ -9,7 +9,7 @@
 - GitHub Actions: hourly checks, only new complete daily observations create an event. Not a real-time price feed.
 - GitHub Pages: publish from main /docs (requires Pages setup).
 
-Run: `node --test` then `node agent.mjs`. No real orders. No API key required for the initial Stooq daily CSV adapter; if unavailable, fail closed and retain ledger.
+Run: `node --test` then `node agent.mjs` for observation; `node learn-ledger.mjs --write` for research; `node render-ledger.mjs` and `node render-benchmark.mjs` for independent presentation. No real orders. No API key required for the initial Stooq daily CSV adapter; if unavailable, fail closed and retain ledger.
 
 Research output only; no investment recommendation. Published forecasts and paper trading records are experimental.
 
@@ -28,7 +28,7 @@ UI is a presentation consumer, not a dependency of investment research. `node --
 ## Independent workstreams
 
 1. Investment research: compare original methods and standard baselines; production ledger remains unchanged until tested integration.
-2. Small AI research: causal learning from completed outcomes; KatGPT-RS and Reflex references, original user methods first. `node run-benchmark.mjs` runs a separate daily historical benchmark and trains a 12-weight linear classifier, not a Transformer. Source data are pinned by Git blob hash. `docs/benchmark/results.json` contains research results and weights; the page is independent presentation (regenerate its static HTML when changing the result). No paper portfolio reset or real trading.
+2. Small AI research: causal learning from completed outcomes; KatGPT-RS and Reflex references, original user methods first. `node run-benchmark.mjs` runs a separate daily historical benchmark and trains a 12-weight linear classifier, not a Transformer. Source data are pinned by Git blob hash. `docs/benchmark/results.json` contains research results and weights; the page is independent presentation (regenerate its static HTML with `node render-benchmark.mjs` when changing the result). No paper portfolio reset or real trading.
 3. UI & publication: presentation only; independent tables and charts consume result data. Builder design plus Reflex-inspired benchmark presentation; no external UI source copied.
 
-Market feed reliability: initial observation can use Stooq or the Yahoo Finance chart endpoint (USD, quoted daily close); the first observation locks the provider. A source timeout, missing/revised prior close or stale feed fails closed. Yahoo endpoint availability is not guaranteed. Feed parsing and fail-closed behavior are tested with fixtures. The observation workflow also reads matured ledger pairs for learning after a successful observation.
+Market feed reliability: initial observation can use Stooq or the Yahoo Finance chart endpoint (USD, quoted daily close); the first observation locks the provider. A source timeout, missing/revised prior close or stale feed fails closed. Yahoo endpoint availability is not guaranteed. Feed parsing and fail-closed behavior are tested with fixtures. The workflow reads matured committed ledger pairs for learning even when a new market observation fails; presentation reads the last committed ledger and benchmark result independently. Only the observation job writes the ledger. `holdoutLoss` in historical benchmark JSON is the legacy name for prequential evaluation loss, not a fixed holdout; its recorded values are unchanged.
