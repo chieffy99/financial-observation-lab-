@@ -9,3 +9,7 @@ test('reject invalid forecast issue timestamp',()=>{assert.throws(()=>learn([{..
 test('reject reversed observation order even without evaluation',()=>{assert.throws(()=>learn([rows[2],rows[0]]),/Observation timestamps out of order/)});
 test('reject outcome at forecast timestamp',()=>{assert.throws(()=>learn([rows[0],{asOf:rows[0].asOf,evaluation:{id:'f0',actual:'DOWN'}}]),/Outcome not after forecast/)});
 test('reject missing observation timestamp',()=>{assert.throws(()=>learn([{...rows[0],asOf:undefined}]),/Invalid observation timestamp/)});
+test('reject future forecast',()=>{assert.throws(()=>learn([{...rows[0],forecast:{...rows[0].forecast,issuedAt:rows[1].asOf}}]),/Forecast issued after observation/)});
+test('accept equivalent offset at issue',()=>{const first={...rows[0],forecast:{...rows[0].forecast,issuedAt:'2026-01-01T07:00:00+07:00'}};assert.equal(learn([first,rows[1]]).samples.length,1)});
+test('reject orphan carried forecast',()=>{assert.throws(()=>learn([{...rows[1],forecast:rows[0].forecast,evaluation:null}]),/Forecast issue missing from ledger/)});
+test('accept original carried forecast',()=>{assert.equal(learn([rows[0],{...rows[1],forecast:rows[0].forecast,evaluation:null}]).pending,1)});
