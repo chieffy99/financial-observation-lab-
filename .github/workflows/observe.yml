@@ -20,26 +20,81 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test
+      - run: node --test engine.test.mjs feed.test.mjs
       - run: node agent.mjs
-      - run: node learn-ledger.mjs
       - name: Persist ledger
         run: |
           git config user.name "financial-observation-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ledger docs
+          git add ledger
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Record financial observation"
           git push
-      - name: Upload dashboard for Pages
-        uses: actions/upload-pages-artifact@v3
+  research:
+    needs: observe
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test learning.test.mjs
+      - run: node learn-ledger.mjs --write
+      - name: Persist learning dataset
+        run: |
+          git config user.name "financial-observation-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/research/learning.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update causal learning dataset"
+          git push
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test benchmark.test.mjs
+  presentation:
+    needs: [observe, research]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node render-ledger.mjs
+      - name: Persist presentation
+        run: |
+          git config user.name "financial-observation-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html docs/history.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update portfolio presentation from committed ledger"
+          git push
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
   publish:
-    needs: observe
+    needs: presentation
+    if: ${{ always() && needs.presentation.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
