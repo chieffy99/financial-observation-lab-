@@ -4,10 +4,12 @@ export function learn(entries,min=5){
  let missing=0,duplicate=0,eligible=0,candidateHits=0,baselineHits=0;
  let prev=-Infinity;
  for(const row of entries){
-  const asOf=Date.parse(row.asOf),f=row.forecast;
+  const asOf=Date.parse(row.asOf),f=row.forecast,issued=f?Date.parse(f.issuedAt):null;
   if(!Number.isFinite(asOf))throw Error('Invalid observation timestamp');
   if(asOf<prev)throw Error('Observation timestamps out of order');
-  if(f&&!Number.isFinite(Date.parse(f.issuedAt)))throw Error('Invalid forecast timestamp');
+  if(f&&!Number.isFinite(issued))throw Error('Invalid forecast timestamp');
+  if(f&&issued>asOf)throw Error('Forecast issued after observation');
+  if(f&&issued<asOf&&!seen.has(f.id)&&!pending.has(f.id))throw Error('Forecast issue missing from ledger');
   prev=asOf;
   const e=row.evaluation;
   if(e){
@@ -24,7 +26,7 @@ export function learn(entries,min=5){
     g[e.actual]++;groups.set(p.key,g);pending.delete(e.id);seen.add(e.id);
    }
   }
-  if(f&&f.issuedAt===row.asOf&&!seen.has(f.id)&&!pending.has(f.id)){
+  if(f&&issued===asOf&&!seen.has(f.id)&&!pending.has(f.id)){
    const key=JSON.stringify([row.symbol,f.model,f.direction]),g=groups.get(key)||{UP:0,DOWN:0,FLAT:0};
    const n=g.UP+g.DOWN+g.FLAT,best=Math.max(g.UP,g.DOWN,g.FLAT),choices=Object.keys(g).filter(k=>g[k]===best);
    pending.set(f.id,{forecast:f,observation:row.observation,key,n,candidate:n>=min&&choices.length===1?choices[0]:null});
