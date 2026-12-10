@@ -2,14 +2,20 @@
 export function learn(entries,min=5){
  const pending=new Map(),seen=new Set(),groups=new Map(),samples=[];
  let missing=0,duplicate=0,eligible=0,candidateHits=0,baselineHits=0;
+ let prev=-Infinity;
  for(const row of entries){
+  const asOf=Date.parse(row.asOf),f=row.forecast;
+  if(!Number.isFinite(asOf))throw Error('Invalid observation timestamp');
+  if(asOf<prev)throw Error('Observation timestamps out of order');
+  if(f&&!Number.isFinite(Date.parse(f.issuedAt)))throw Error('Invalid forecast timestamp');
+  prev=asOf;
   const e=row.evaluation;
   if(e){
    if(seen.has(e.id))duplicate++;
    else if(!pending.has(e.id))missing++;
    else{
     const p=pending.get(e.id),f=p.forecast;
-    if(Date.parse(row.asOf)<=Date.parse(f.issuedAt))throw Error('Outcome not after forecast');
+    if(asOf<=Date.parse(f.issuedAt))throw Error('Outcome not after forecast');
     if(!['UP','DOWN','FLAT'].includes(e.actual))throw Error('Invalid outcome');
     const g=groups.get(p.key)||{UP:0,DOWN:0,FLAT:0};
     const correct=f.direction===e.actual;
@@ -18,7 +24,6 @@ export function learn(entries,min=5){
     g[e.actual]++;groups.set(p.key,g);pending.delete(e.id);seen.add(e.id);
    }
   }
-  const f=row.forecast;
   if(f&&f.issuedAt===row.asOf&&!seen.has(f.id)&&!pending.has(f.id)){
    const key=JSON.stringify([row.symbol,f.model,f.direction]),g=groups.get(key)||{UP:0,DOWN:0,FLAT:0};
    const n=g.UP+g.DOWN+g.FLAT,best=Math.max(g.UP,g.DOWN,g.FLAT),choices=Object.keys(g).filter(k=>g[k]===best);
