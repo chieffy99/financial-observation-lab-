@@ -1,7 +1,7 @@
 {
-  "ledgerRows": 9,
-  "lastDate": "2026-12-10",
-  "asOf": "2026-12-11T16:31:58.948Z",
+  "ledgerRows": 10,
+  "lastDate": "2026-12-11",
+  "asOf": "2026-12-12T08:49:40.440Z",
   "samples": [
     {
       "forecast": {
@@ -238,12 +238,71 @@
       "candidate": null,
       "trainingCount": 1,
       "correct": false
+    },
+    {
+      "forecast": {
+        "id": "SPY-2026-12-10-2026-12-09",
+        "issuedAt": "2026-12-10T06:57:32.442Z",
+        "issuedNY": "2026-12-10",
+        "reference": 72475,
+        "direction": "UP",
+        "horizon": "first completed US session strictly after issue date",
+        "model": "directional-delta-v0",
+        "decision": {
+          "rule": "directional-delta-v0",
+          "dates": [
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09"
+          ],
+          "prices": [
+            72114,
+            72436,
+            72475
+          ],
+          "up": 361,
+          "down": 0,
+          "action": "BUY",
+          "budgetBps": 2000,
+          "feeBps": 10,
+          "hypothesis": "net movement continues",
+          "alternatives": [
+            "BUY",
+            "SELL_IF_HELD",
+            "HOLD"
+          ],
+          "limitation": "SPY only; direction from two completed price changes; no calibrated confidence"
+        }
+      },
+      "observation": {
+        "prev": 72114,
+        "crr": 72436,
+        "next": 72475,
+        "change": true,
+        "dif": true,
+        "dup": false,
+        "delta": 39,
+        "wh": 361,
+        "up": 361,
+        "down": 0
+      },
+      "outcome": {
+        "id": "SPY-2026-12-10-2026-12-09",
+        "date": "2026-12-11",
+        "actual": "DOWN",
+        "correct": false,
+        "price": 70529
+      },
+      "observedAt": "2026-12-12T08:49:40.440Z",
+      "candidate": null,
+      "trainingCount": 2,
+      "correct": false
     }
   ],
   "groups": {
     "[\"SPY\",\"directional-delta-v0\",\"UP\"]": {
       "UP": 1,
-      "DOWN": 1,
+      "DOWN": 2,
       "FLAT": 0
     },
     "[\"SPY\",\"directional-delta-v0\",\"DOWN\"]": {
