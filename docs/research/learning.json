@@ -1,7 +1,7 @@
 {
-  "ledgerRows": 10,
-  "lastDate": "2026-12-11",
-  "asOf": "2026-12-12T08:49:40.440Z",
+  "ledgerRows": 11,
+  "lastDate": "2026-12-14",
+  "asOf": "2026-12-16T00:30:30.522Z",
   "samples": [
     {
       "forecast": {
@@ -297,6 +297,65 @@
       "candidate": null,
       "trainingCount": 2,
       "correct": false
+    },
+    {
+      "forecast": {
+        "id": "SPY-2026-12-12-2026-12-11",
+        "issuedAt": "2026-12-12T08:49:40.440Z",
+        "issuedNY": "2026-12-12",
+        "reference": 70529,
+        "direction": "DOWN",
+        "horizon": "first completed US session strictly after issue date",
+        "model": "directional-delta-v0",
+        "decision": {
+          "rule": "directional-delta-v0",
+          "dates": [
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ],
+          "prices": [
+            72475,
+            70350,
+            70529
+          ],
+          "up": 179,
+          "down": 2125,
+          "action": "SELL_IF_HELD",
+          "budgetBps": 2000,
+          "feeBps": 10,
+          "hypothesis": "net movement continues",
+          "alternatives": [
+            "BUY",
+            "SELL_IF_HELD",
+            "HOLD"
+          ],
+          "limitation": "SPY only; direction from two completed price changes; no calibrated confidence"
+        }
+      },
+      "observation": {
+        "prev": 72475,
+        "crr": 70350,
+        "next": 70529,
+        "change": true,
+        "dif": true,
+        "dup": false,
+        "delta": 179,
+        "wh": 2304,
+        "up": 179,
+        "down": 2125
+      },
+      "outcome": {
+        "id": "SPY-2026-12-12-2026-12-11",
+        "date": "2026-12-14",
+        "actual": "DOWN",
+        "correct": true,
+        "price": 69743
+      },
+      "observedAt": "2026-12-16T00:30:30.522Z",
+      "candidate": null,
+      "trainingCount": 2,
+      "correct": true
     }
   ],
   "groups": {
@@ -307,7 +366,7 @@
     },
     "[\"SPY\",\"directional-delta-v0\",\"DOWN\"]": {
       "UP": 1,
-      "DOWN": 1,
+      "DOWN": 2,
       "FLAT": 0
     }
   },
