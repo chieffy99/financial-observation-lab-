@@ -937,6 +937,73 @@
       },
       "evaluation": null,
       "order": null
+    },
+    {
+      "cash": 99036,
+      "qty": 0,
+      "equity": 99036,
+      "peak": 100000,
+      "drawdown": 0.009639999999999982,
+      "status": "ACTIVE",
+      "lastDate": "2026-12-18",
+      "asOf": "2026-12-19T06:27:06.880Z",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=3mo&interval=1d",
+      "symbol": "SPY",
+      "close": 72739,
+      "observation": {
+        "prev": 69615,
+        "crr": 71914,
+        "next": 72739,
+        "change": true,
+        "dif": true,
+        "dup": false,
+        "delta": 825,
+        "wh": 3124,
+        "up": 3124,
+        "down": 0
+      },
+      "forecast": {
+        "id": "SPY-2026-12-19-2026-12-18",
+        "issuedAt": "2026-12-19T06:27:06.880Z",
+        "issuedNY": "2026-12-19",
+        "reference": 72739,
+        "direction": "UP",
+        "horizon": "first completed US session strictly after issue date",
+        "model": "directional-delta-v0",
+        "decision": {
+          "rule": "directional-delta-v0",
+          "dates": [
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18"
+          ],
+          "prices": [
+            69615,
+            71914,
+            72739
+          ],
+          "up": 3124,
+          "down": 0,
+          "action": "BUY",
+          "budgetBps": 2000,
+          "feeBps": 10,
+          "hypothesis": "net movement continues",
+          "alternatives": [
+            "BUY",
+            "SELL_IF_HELD",
+            "HOLD"
+          ],
+          "limitation": "SPY only; direction from two completed price changes; no calibrated confidence"
+        }
+      },
+      "evaluation": {
+        "id": "SPY-2026-12-17-2026-12-16",
+        "date": "2026-12-18",
+        "actual": "UP",
+        "correct": false,
+        "price": 72739
+      },
+      "order": null
     }
   ]
 }
