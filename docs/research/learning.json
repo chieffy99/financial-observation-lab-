@@ -1,7 +1,7 @@
 {
-  "ledgerRows": 14,
-  "lastDate": "2026-12-17",
-  "asOf": "2026-12-18T08:26:57.718Z",
+  "ledgerRows": 15,
+  "lastDate": "2026-12-18",
+  "asOf": "2026-12-19T06:27:06.880Z",
   "samples": [
     {
       "forecast": {
@@ -415,6 +415,65 @@
       "candidate": null,
       "trainingCount": 3,
       "correct": true
+    },
+    {
+      "forecast": {
+        "id": "SPY-2026-12-17-2026-12-16",
+        "issuedAt": "2026-12-17T10:03:12.599Z",
+        "issuedNY": "2026-12-17",
+        "reference": 69615,
+        "direction": "DOWN",
+        "horizon": "first completed US session strictly after issue date",
+        "model": "directional-delta-v0",
+        "decision": {
+          "rule": "directional-delta-v0",
+          "dates": [
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16"
+          ],
+          "prices": [
+            69743,
+            68857,
+            69615
+          ],
+          "up": 758,
+          "down": 886,
+          "action": "SELL_IF_HELD",
+          "budgetBps": 2000,
+          "feeBps": 10,
+          "hypothesis": "net movement continues",
+          "alternatives": [
+            "BUY",
+            "SELL_IF_HELD",
+            "HOLD"
+          ],
+          "limitation": "SPY only; direction from two completed price changes; no calibrated confidence"
+        }
+      },
+      "observation": {
+        "prev": 69743,
+        "crr": 68857,
+        "next": 69615,
+        "change": true,
+        "dif": true,
+        "dup": false,
+        "delta": 758,
+        "wh": 1644,
+        "up": 758,
+        "down": 886
+      },
+      "outcome": {
+        "id": "SPY-2026-12-17-2026-12-16",
+        "date": "2026-12-18",
+        "actual": "UP",
+        "correct": false,
+        "price": 72739
+      },
+      "observedAt": "2026-12-19T06:27:06.880Z",
+      "candidate": null,
+      "trainingCount": 4,
+      "correct": false
     }
   ],
   "groups": {
@@ -424,7 +483,7 @@
       "FLAT": 0
     },
     "[\"SPY\",\"directional-delta-v0\",\"DOWN\"]": {
-      "UP": 1,
+      "UP": 2,
       "DOWN": 3,
       "FLAT": 0
     }
