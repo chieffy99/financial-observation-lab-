@@ -1140,6 +1140,81 @@
       },
       "evaluation": null,
       "order": null
+    },
+    {
+      "cash": 63386,
+      "qty": 4860,
+      "equity": 99080,
+      "peak": 100000,
+      "drawdown": 0.009199999999999986,
+      "status": "ACTIVE",
+      "lastDate": "2026-12-23",
+      "asOf": "2026-12-24T10:38:20.855Z",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=3mo&interval=1d",
+      "symbol": "SPY",
+      "close": 73444,
+      "observation": {
+        "prev": 73148,
+        "crr": 72870,
+        "next": 73444,
+        "change": true,
+        "dif": true,
+        "dup": false,
+        "delta": 574,
+        "wh": 852,
+        "up": 574,
+        "down": 278
+      },
+      "forecast": {
+        "id": "SPY-2026-12-24-2026-12-23",
+        "issuedAt": "2026-12-24T10:38:20.855Z",
+        "issuedNY": "2026-12-24",
+        "reference": 73444,
+        "direction": "UP",
+        "horizon": "first completed US session strictly after issue date",
+        "model": "directional-delta-v0",
+        "decision": {
+          "rule": "directional-delta-v0",
+          "dates": [
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23"
+          ],
+          "prices": [
+            73148,
+            72870,
+            73444
+          ],
+          "up": 574,
+          "down": 278,
+          "action": "BUY",
+          "budgetBps": 2000,
+          "feeBps": 10,
+          "hypothesis": "net movement continues",
+          "alternatives": [
+            "BUY",
+            "SELL_IF_HELD",
+            "HOLD"
+          ],
+          "limitation": "SPY only; direction from two completed price changes; no calibrated confidence"
+        }
+      },
+      "evaluation": {
+        "id": "SPY-2026-12-22-2026-12-21",
+        "date": "2026-12-23",
+        "actual": "UP",
+        "correct": true,
+        "price": 73444
+      },
+      "order": {
+        "side": "BUY",
+        "qty": 2155,
+        "price": 73444,
+        "fee": 16,
+        "quantityUnit": 10000,
+        "date": "2026-12-23",
+        "forecastId": "SPY-2026-12-22-2026-12-21"
+      }
     }
   ]
 }
