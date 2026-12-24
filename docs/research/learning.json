@@ -1,7 +1,7 @@
 {
-  "ledgerRows": 17,
-  "lastDate": "2026-12-22",
-  "asOf": "2026-12-24T02:44:14.947Z",
+  "ledgerRows": 18,
+  "lastDate": "2026-12-23",
+  "asOf": "2026-12-24T10:38:20.855Z",
   "samples": [
     {
       "forecast": {
@@ -533,11 +533,70 @@
       "candidate": null,
       "trainingCount": 3,
       "correct": true
+    },
+    {
+      "forecast": {
+        "id": "SPY-2026-12-22-2026-12-21",
+        "issuedAt": "2026-12-22T11:45:13.090Z",
+        "issuedNY": "2026-12-22",
+        "reference": 73148,
+        "direction": "UP",
+        "horizon": "first completed US session strictly after issue date",
+        "model": "directional-delta-v0",
+        "decision": {
+          "rule": "directional-delta-v0",
+          "dates": [
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-21"
+          ],
+          "prices": [
+            71914,
+            72739,
+            73148
+          ],
+          "up": 1234,
+          "down": 0,
+          "action": "BUY",
+          "budgetBps": 2000,
+          "feeBps": 10,
+          "hypothesis": "net movement continues",
+          "alternatives": [
+            "BUY",
+            "SELL_IF_HELD",
+            "HOLD"
+          ],
+          "limitation": "SPY only; direction from two completed price changes; no calibrated confidence"
+        }
+      },
+      "observation": {
+        "prev": 71914,
+        "crr": 72739,
+        "next": 73148,
+        "change": true,
+        "dif": true,
+        "dup": false,
+        "delta": 409,
+        "wh": 1234,
+        "up": 1234,
+        "down": 0
+      },
+      "outcome": {
+        "id": "SPY-2026-12-22-2026-12-21",
+        "date": "2026-12-23",
+        "actual": "UP",
+        "correct": true,
+        "price": 73444
+      },
+      "observedAt": "2026-12-24T10:38:20.855Z",
+      "candidate": null,
+      "trainingCount": 4,
+      "correct": true
     }
   ],
   "groups": {
     "[\"SPY\",\"directional-delta-v0\",\"UP\"]": {
-      "UP": 2,
+      "UP": 3,
       "DOWN": 2,
       "FLAT": 0
     },
